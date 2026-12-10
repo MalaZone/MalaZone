@@ -1,4 +1,4 @@
-  // Inserisce automaticamente la favicon su tutte le pagine
+// Inserisce automaticamente la favicon su tutte le pagine
 (function() {
   const link = document.createElement('link');
   link.icon = true;
@@ -23,7 +23,8 @@ class CustomNavbar extends HTMLElement {
     const comicPages = ['index.html', 'chi-siamo.html', 'eventi.html', 'mercatino.html', 'contatti.html', 'socio.html', 'evento-natale.html'];
     const targetComic = comicPages.includes(page) ? `comic/${page}` : 'comic/index.html';
 
-    const comicBtnStyle = `background-color:#f9bb0b;color:#111;border:2px solid #111;font-family:'Bangers',cursive;letter-spacing:.06em;font-size:1rem;padding:2px 10px;`;
+    const comicBtnStyle = `background-color:#f9bb0b;color:#111;border:2px solid #111;font-family:'Bangers',Impact,sans-serif;letter-spacing:.06em;font-size:1rem;padding:2px 10px;`;
+    const comicMobileBtnStyle = `background-color:#f9bb0b;color:#111;border:2px solid #111;font-family:'Bangers',Impact,sans-serif;letter-spacing:.05em;font-size:.9rem;padding:2px 9px;white-space:nowrap;`;
 
     this.innerHTML = `
       <header class="navbar bg-white text-base-content border-b border-gray-100 px-4 lg:px-8 sticky top-0 z-50">
@@ -46,21 +47,24 @@ class CustomNavbar extends HTMLElement {
           <a href="${targetComic}" class="btn btn-sm hidden lg:inline-flex hover:brightness-95" style="${comicBtnStyle}">Stile Comic</a>
           <a href="socio.html" class="btn btn-primary btn-sm hidden lg:inline-flex">Diventa socio</a>
 
-          <div class="dropdown dropdown-end lg:hidden">
-            <div tabindex="0" role="button" class="btn btn-ghost btn-circle">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
+          <div class="flex items-center gap-1.5 lg:hidden">
+            <a href="${targetComic}" class="btn btn-sm hover:brightness-95" style="${comicMobileBtnStyle}">Comic</a>
+            <div class="dropdown dropdown-end">
+              <div tabindex="0" role="button" class="btn btn-ghost btn-circle btn-sm" aria-label="Apri menu">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </div>
+              <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-3 shadow-lg bg-white rounded-box w-56 gap-2">
+                <li><a href="chi-siamo.html">Chi siamo</a></li>
+                <li><a href="eventi.html">Eventi</a></li>
+                <li><a href="mercatino.html">Mercatino</a></li>
+                <li><a href="contatti.html">Contatti</a></li>
+                <div class="divider my-1"></div>
+                <li><a href="${targetComic}" class="btn btn-sm hover:brightness-95" style="${comicBtnStyle}">Stile Comic</a></li>
+                <li><a href="socio.html" class="btn btn-primary btn-sm text-white">Diventa socio</a></li>
+              </ul>
             </div>
-            <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-3 shadow-lg bg-white rounded-box w-56 gap-2">
-              <li><a href="chi-siamo.html">Chi siamo</a></li>
-              <li><a href="eventi.html">Eventi</a></li>
-              <li><a href="mercatino.html">Mercatino</a></li>
-              <li><a href="contatti.html">Contatti</a></li>
-              <div class="divider my-1"></div>
-              <li><a href="${targetComic}" class="btn btn-sm hover:brightness-95" style="${comicBtnStyle}">Stile Comic</a></li>
-              <li><a href="socio.html" class="btn btn-primary btn-sm text-white">Diventa socio</a></li>
-            </ul>
           </div>
         </div>
       </header>
@@ -117,8 +121,6 @@ function initCarousel() {
       }, 700);
     }
   }
-
-
 
   let slideInterval = setInterval(moveToNextSlide, intervalTime);
 
