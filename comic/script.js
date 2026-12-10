@@ -32,6 +32,7 @@ if (form) {
   });
 }
 // Bottone automatico nella navbar per tornare allo stile classico
+// Bottone automatico nella navbar per tornare allo stile classico
 (function () {
   var navbarInner = document.querySelector('.navbar-inner');
   if (!navbarInner) return;
@@ -40,16 +41,27 @@ if (form) {
   var classicPages = ['index.html', 'chi-siamo.html', 'eventi.html', 'mercatino.html', 'contatti.html', 'socio.html', 'evento-natale.html'];
   var targetClassic = classicPages.includes(page) ? '../' + page : '../index.html';
 
+  var isMobile = window.innerWidth <= 640;
   var backBtn = document.createElement('a');
   backBtn.href = targetClassic;
   backBtn.className = 'btn btn-yellow';
-  backBtn.style.marginLeft = '8px';
-  backBtn.textContent = 'Stile Classico';
+  backBtn.textContent = isMobile ? 'Classico' : 'Stile Classico';
+  backBtn.style.marginLeft = '6px';
+  if (isMobile) {
+    backBtn.style.padding = '6px 10px';
+    backBtn.style.fontSize = '0.85rem';
+    backBtn.style.whiteSpace = 'nowrap';
+  }
 
   var ctaBtn = navbarInner.querySelector('.btn');
   if (ctaBtn) {
+    if (isMobile) {
+      ctaBtn.style.padding = '6px 10px';
+      ctaBtn.style.fontSize = '0.85rem';
+      ctaBtn.style.whiteSpace = 'nowrap';
+    }
     navbarInner.insertBefore(backBtn, ctaBtn);
   } else {
     navbarInner.appendChild(backBtn);
   }
-})();
+})()();
