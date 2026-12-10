@@ -81,10 +81,12 @@ if (form) {
 var navMobile = document.querySelector('.nav-mobile');
   if (navMobile && isMobile) {
     navMobile.style.display = 'flex';
+    navMobile.style.justifyContent = 'center';
     navMobile.style.flexWrap = 'nowrap';
     navMobile.style.overflowX = 'auto';
     navMobile.style.whiteSpace = 'nowrap';
     navMobile.style.gap = '6px';
+    navMobile.style.padding = '8px 12px';
     navMobile.style.scrollbarWidth = 'none';
     navMobile.querySelectorAll('a').forEach(function (a) {
       a.style.flexShrink = '0';
