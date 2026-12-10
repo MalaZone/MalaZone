@@ -33,6 +33,7 @@ if (form) {
 }
 // Bottone automatico nella navbar per tornare allo stile classico
 // Bottone automatico nella navbar per tornare allo stile classico
+// Bottone automatico nella navbar per tornare allo stile classico + fix layout mobile
 (function () {
   var navbarInner = document.querySelector('.navbar-inner');
   if (!navbarInner) return;
@@ -42,26 +43,53 @@ if (form) {
   var targetClassic = classicPages.includes(page) ? '../' + page : '../index.html';
 
   var isMobile = window.innerWidth <= 640;
+
   var backBtn = document.createElement('a');
   backBtn.href = targetClassic;
   backBtn.className = 'btn btn-yellow';
   backBtn.textContent = isMobile ? 'Classico' : 'Stile Classico';
-  backBtn.style.marginLeft = '6px';
-  if (isMobile) {
-    backBtn.style.padding = '6px 10px';
-    backBtn.style.fontSize = '0.85rem';
-    backBtn.style.whiteSpace = 'nowrap';
-  }
+  backBtn.style.whiteSpace = 'nowrap';
 
   var ctaBtn = navbarInner.querySelector('.btn');
   if (ctaBtn) {
+    ctaBtn.style.whiteSpace = 'nowrap';
+
+    var actionsWrap = document.createElement('div');
+    actionsWrap.style.display = 'flex';
+    actionsWrap.style.alignItems = 'center';
+    actionsWrap.style.gap = isMobile ? '6px' : '10px';
+    actionsWrap.style.flexShrink = '0';
+
     if (isMobile) {
-      ctaBtn.style.padding = '6px 10px';
-      ctaBtn.style.fontSize = '0.85rem';
-      ctaBtn.style.whiteSpace = 'nowrap';
+      backBtn.style.padding = '5px 8px';
+      backBtn.style.fontSize = '0.78rem';
+      ctaBtn.style.padding = '5px 8px';
+      ctaBtn.style.fontSize = '0.78rem';
+      var logoImg = navbarInner.querySelector('.logo img');
+      if (logoImg) {
+        logoImg.style.height = '34px';
+        logoImg.style.width = 'auto';
+      }
     }
-    navbarInner.insertBefore(backBtn, ctaBtn);
+
+    navbarInner.insertBefore(actionsWrap, ctaBtn);
+    actionsWrap.appendChild(backBtn);
+    actionsWrap.appendChild(ctaBtn);
   } else {
     navbarInner.appendChild(backBtn);
   }
-})()();
+var navMobile = document.querySelector('.nav-mobile');
+  if (navMobile && isMobile) {
+    navMobile.style.display = 'flex';
+    navMobile.style.flexWrap = 'nowrap';
+    navMobile.style.overflowX = 'auto';
+    navMobile.style.whiteSpace = 'nowrap';
+    navMobile.style.gap = '6px';
+    navMobile.style.scrollbarWidth = 'none';
+    navMobile.querySelectorAll('a').forEach(function (a) {
+      a.style.flexShrink = '0';
+      a.style.fontSize = '0.78rem';
+      a.style.padding = '5px 9px';
+    });
+  }
+})();
