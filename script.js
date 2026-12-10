@@ -8,9 +8,23 @@
   document.head.appendChild(link);
 })();
 
+// Carica il font Bangers per il bottone Stile Comic
+(function() {
+  const font = document.createElement('link');
+  font.rel = 'stylesheet';
+  font.href = 'https://fonts.googleapis.com/css2?family=Bangers&display=swap';
+  document.head.appendChild(font);
+})();
+
 // DEFINIAMO IL COMPONENTE DINAMICO NAVBAR
 class CustomNavbar extends HTMLElement {
   connectedCallback() {
+    const page = location.pathname.split('/').pop() || 'index.html';
+    const comicPages = ['index.html', 'chi-siamo.html', 'eventi.html', 'mercatino.html', 'contatti.html', 'socio.html', 'evento-natale.html'];
+    const targetComic = comicPages.includes(page) ? `comic/${page}` : 'comic/index.html';
+
+    const comicBtnStyle = `background-color:#f9bb0b;color:#111;border:2px solid #111;font-family:'Bangers',cursive;letter-spacing:.06em;font-size:1rem;padding:2px 10px;`;
+
     this.innerHTML = `
       <header class="navbar bg-white text-base-content border-b border-gray-100 px-4 lg:px-8 sticky top-0 z-50">
         <div class="navbar-start">
@@ -29,6 +43,7 @@ class CustomNavbar extends HTMLElement {
         </div>
 
         <div class="navbar-end gap-2">
+          <a href="${targetComic}" class="btn btn-sm hidden lg:inline-flex hover:brightness-95" style="${comicBtnStyle}">Stile Comic</a>
           <a href="socio.html" class="btn btn-primary btn-sm hidden lg:inline-flex">Diventa socio</a>
 
           <div class="dropdown dropdown-end lg:hidden">
@@ -43,6 +58,7 @@ class CustomNavbar extends HTMLElement {
               <li><a href="mercatino.html">Mercatino</a></li>
               <li><a href="contatti.html">Contatti</a></li>
               <div class="divider my-1"></div>
+              <li><a href="${targetComic}" class="btn btn-sm hover:brightness-95" style="${comicBtnStyle}">Stile Comic</a></li>
               <li><a href="socio.html" class="btn btn-primary btn-sm text-white">Diventa socio</a></li>
             </ul>
           </div>

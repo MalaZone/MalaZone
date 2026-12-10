@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scambi &amp; Mercatino — Mala Zone</title>
+  <link rel="icon" type="image/png" href="media/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="halftone-bg">
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class="logo" href="index.html" aria-label="Mala Zone — vai alla Home"><img src="media/logo.png" alt="Logo Mala Zone"></a>
+      <nav class="nav-links" aria-label="Sezioni">
+        <a href="index.html">Home</a>
+        <a href="chi-siamo.html">Chi siamo</a>
+        <a href="eventi.html">Eventi</a>
+        <a href="mercatino.html" class="active">Mercatino</a>
+        <a href="contatti.html">Contatti</a>
+      </nav>
+      <a class="btn btn-red" href="socio.html">Diventa socio</a>
+    </div>
+    <nav class="nav-mobile" aria-label="Sezioni">
+      <a href="index.html">Home</a>
+      <a href="chi-siamo.html">Chi siamo</a>
+      <a href="eventi.html">Eventi</a>
+      <a href="mercatino.html" class="active">Mercatino</a>
+      <a href="contatti.html">Contatti</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <div class="page-head">
+          <div class="head-text">
+            <span class="eyebrow">Bacheca Community</span>
+            <h1 class="mz-comic">Scambi &amp; Mercatino </h1>
+            <p class="lead sub-narrow" style="margin-top:0">Cerca le carte dei ragazzi della community (principalmente Roma e provincia) e contatta direttamente i venditori su WhatsApp.</p>
+          </div>
+          <div>
+            <div id="auth-logged-out"><button id="btn-login" class="btn btn-red" type="button">Accedi per pubblicare</button></div>
+            <div id="auth-logged-in" hidden>
+              <span class="user-chip">
+                <img id="user-avatar" class="avatar-img" alt="Avatar" src="media/favicon.png">
+                <span id="user-name-label" style="font-weight:700"></span>
+                <button id="btn-add" class="btn btn-red" type="button">+ Aggiungi Carta</button>
+                <button id="btn-logout" class="btn btn-white" type="button">Esci</button>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="disclaimer">
+          <ul>
+            <li><strong>Non è un e-commerce:</strong> non è possibile acquistare o pagare tramite il sito. Il servizio serve solo a consultare gli annunci e accordarsi in privato.</li>
+            <li><strong>Nessuna responsabilità:</strong> Mala Zone è estranea alle trattative, non gestisce transazioni e non si assume alcuna responsabilità tra acquirenti e venditori.</li>
+            <li><strong>Consiglio sulla sicurezza:</strong> per scambi in totale tranquillità e sicurezza, organizzatevi per vedervi di persona <strong>il sabato pomeriggio a La Muffetteria</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="filters site-card" style="padding:16px">
+          <div>
+            <label for="filter-search">Cerca</label>
+            <input type="text" id="filter-search" placeholder="Cerca carta, condizione o venditore...">
+          </div>
+          <div>
+            <label for="filter-game">Gioco</label>
+            <select id="filter-game">
+              <option value="TUTTI">Tutti i giochi</option>
+              <option value="Pokémon">Pokémon</option>
+              <option value="Magic: The Gathering">Magic: The Gathering</option>
+              <option value="Yu-Gi-Oh!">Yu-Gi-Oh!</option>
+              <option value="One Piece">One Piece</option>
+              <option value="Altro">Altro</option>
+            </select>
+          </div>
+          <div>
+            <label for="filter-condizione">Condizione</label>
+            <select id="filter-condizione">
+              <option value="TUTTI">Tutte le condizioni</option>
+              <option value="Slab (Gradata)">Slab (Gradata)</option>
+              <option value="MT (Mint)">MT (Mint)</option>
+              <option value="NM (Near Mint)">NM (Near Mint)</option>
+              <option value="EX (Excellent)">EX (Excellent)</option>
+              <option value="GD (Good)">GD (Good)</option>
+              <option value="LP (Light Played)">LP (Light Played)</option>
+              <option value="PL (Played)">PL (Played)</option>
+              <option value="PO (Poor)">PO (Poor)</option>
+            </select>
+          </div>
+          <div>
+            <label for="filter-type">Tipo</label>
+            <select id="filter-type">
+              <option value="TUTTI">Vendita &amp; Scambio</option>
+              <option value="Vendita">Solo Vendita</option>
+              <option value="Scambio">Solo Scambio</option>
+              <option value="Vendita / Scambio">Vendita o Scambio</option>
+            </select>
+          </div>
+          <label id="filter-mine-wrapper" hidden style="display:flex;align-items:center;gap:8px;font-weight:700;margin:0"><input type="checkbox" id="filter-mine" style="width:auto"> Solo le mie carte</label>
+        </div>
+
+        <div id="loading-spinner" style="text-align:center;padding:48px 0"><strong>Caricamento bacheca…</strong></div>
+
+        <div id="empty-state" class="site-card" style="padding:32px;text-align:center" hidden>
+          <p><strong>Nessuna carta trovata 😕</strong></p>
+          <p class="note">Prova a cambiare i filtri oppure accedi con Google per pubblicare la prima carta!</p>
+        </div>
+
+        <div id="cards-grid" class="listings"></div>
+
+        <p id="carta-ok" class="ok" hidden style="margin-top:24px">Carta pubblicata! La trovi in bacheca. Vuoi segnalarla subito nella Community WhatsApp? <a href="https://chat.whatsapp.com/IEUSyUuE9yOKluKMJ28z1z" target="_blank" rel="noopener">Apri il gruppo Mercatino</a></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODALE AGGIUNGI CARTA -->
+  <dialog id="modal_aggiungi" class="mz-dialog">
+    <button id="btn-close-aggiungi" class="btn btn-white dialog-close" type="button">✕</button>
+    <div class="dialog-body">
+      <h2 class="mz-comic" style="font-size:2rem;margin-top:0">Pubblica una carta</h2>
+      <p class="note">L'annuncio viene salvato in Firestore e la foto (opzionale) viene compressa e salvata come immagine nell'annuncio.</p>
+      <form id="form-nuova-carta">
+        <label class="required" for="input-titolo">Nome Carta</label>
+        <input type="text" id="input-titolo" required placeholder="Es. Charizard ex 199/165">
+        <div class="form-grid">
+          <div>
+            <label class="required" for="input-gioco">Gioco</label>
+            <select id="input-gioco">
+              <option value="Pokémon">Pokémon</option>
+              <option value="Magic: The Gathering">Magic: The Gathering</option>
+              <option value="Yu-Gi-Oh!">Yu-Gi-Oh!</option>
+              <option value="One Piece">One Piece</option>
+              <option value="Altro">Altro</option>
+            </select>
+          </div>
+          <div>
+            <label for="input-condizione">Condizioni</label>
+            <select id="input-condizione">
+              <option value="">Non specificate</option>
+              <option value="Slab (Gradata)">Slab (Gradata)</option>
+              <option value="MT (Mint)">MT (Mint)</option>
+              <option value="NM (Near Mint)">NM (Near Mint)</option>
+              <option value="EX (Excellent)">EX (Excellent)</option>
+              <option value="GD (Good)">GD (Good)</option>
+              <option value="LP (Light Played)">LP (Light Played)</option>
+              <option value="PL (Played)">PL (Played)</option>
+              <option value="PO (Poor)">PO (Poor)</option>
+            </select>
+          </div>
+          <div>
+            <label class="required" for="input-tipo">Modalità</label>
+            <select id="input-tipo">
+              <option value="Vendita / Scambio">Vendita / Scambio</option>
+              <option value="Vendita">Solo Vendita</option>
+              <option value="Scambio">Solo Scambio</option>
+            </select>
+          </div>
+          <div>
+            <label for="input-prezzo">Prezzo (€) o Valore</label>
+            <input type="text" id="input-prezzo" placeholder="Es. 15 o Trattabile">
+          </div>
+          <div>
+            <label class="required" for="input-venditore">Nome / Nick</label>
+            <input type="text" id="input-venditore" required placeholder="Es. Tiziano">
+          </div>
+          <div>
+            <label class="required" for="input-whatsapp">WhatsApp (con 39)</label>
+            <input type="tel" id="input-whatsapp" required placeholder="Es. 393331234567" pattern="[0-9]{10,15}">
+          </div>
+        </div>
+        <label for="input-note">Note / Dettagli extra (opzionale)</label>
+        <textarea id="input-note" rows="2" placeholder="Es. Lingua ITA, PSA 9, cerco carte Eevee per scambio..."></textarea>
+        <label for="input-foto">Foto della carta (opzionale)</label>
+        <input type="file" id="input-foto" accept="image/*">
+        <p style="margin-top:18px"><button type="submit" class="btn btn-red" id="btn-submit-carta" style="width:100%">Pubblica Carta</button></p>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="modal_dettaglio" class="mz-dialog">
+    <button id="btn-close-dettaglio" class="btn btn-white dialog-close" type="button">✕</button>
+    <div id="dettaglio-body"></div>
+  </dialog>
+
+  <dialog id="modal_condividi" class="mz-dialog">
+    <div class="dialog-body">
+      <h3 class="mz-comic" style="font-size:1.8rem;margin-top:0">Carta pubblicata!</h3>
+      <p>Vuoi segnalarla subito nella Community WhatsApp?</p>
+      <div class="site-card-sm" style="font-size:.85rem;white-space:pre-line;word-break:break-word" id="share-preview-text"></div>
+      <p class="note">Cliccando su <strong>Sì</strong>, il messaggio con il link diretto a questa carta viene copiato negli appunti e si apre il gruppo: dovrai solo fare <strong>Incolla → Invia</strong>.</p>
+      <p style="display:flex;gap:10px;flex-wrap:wrap">
+        <button id="btn-confirm-share" type="button" class="btn btn-wa">Sì, segnala nel gruppo</button>
+        <button type="button" class="btn btn-white" onclick="document.getElementById('modal_condividi').close()">No, grazie</button>
+      </p>
+    </div>
+  </dialog>
+
+  <footer>
+    <div class="wrap">
+      <span class="footer-lock">🔒 Area organizzatori</span>
+      <nav aria-label="Area organizzatori">
+        <a href="index.html#organizzatori">Piano editoriale</a>
+        <a href="index.html#organizzatori">Locandine</a>
+        <a href="index.html#organizzatori">Note</a>
+      </nav>
+      <p>© 2026 Mala Zone — La Muffetteria, Riano · <a class="site-link" href="https://malazone.github.io/MalaZone/index.html" target="_blank" rel="noopener">malazone.github.io/MalaZone</a></p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+
+  <!-- FIREBASE & LOGICA SCAMBI — configurazione e logica dal file originale di Mala -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB8XvgFLR-RbpAtQ2oaqVxyMBpAuL-vAiM",
+      authDomain: "malazone.firebaseapp.com",
+      projectId: "malazone",
+      storageBucket: "malazone.firebasestorage.app",
+      messagingSenderId: "127234290090",
+      appId: "1:127234290090:web:1b91c79f7c666641017bd3",
+      measurementId: "G-NVKZ9TPBWE"
+    };
+
+    const GROUP_LINK = "https://chat.whatsapp.com/IEUSyUuE9yOKluKMJ28z1z";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    let currentUser = null;
+    let allCards = [];
+    let pendingShareMessage = "";
+
+    const authLoggedOut = document.getElementById("auth-logged-out");
+    const authLoggedIn = document.getElementById("auth-logged-in");
+    const filterMineWrapper = document.getElementById("filter-mine-wrapper");
+    const cardsGrid = document.getElementById("cards-grid");
+    const loadingSpinner = document.getElementById("loading-spinner");
+    const emptyState = document.getElementById("empty-state");
+    const modalAggiungi = document.getElementById("modal_aggiungi");
+
+    if (localStorage.getItem("mz_whatsapp")) {
+      document.getElementById("input-whatsapp").value = localStorage.getItem("mz_whatsapp");
+    }
+    if (localStorage.getItem("mz_nick")) {
+      document.getElementById("input-venditore").value = localStorage.getItem("mz_nick");
+    }
+
+    function openAddModal() {
+      if (!currentUser) {
+        alert("Devi effettuare l'accesso per pubblicare una carta!");
+        return;
+      }
+      modalAggiungi.showModal();
+    }
+
+    document.getElementById("btn-close-aggiungi").addEventListener("click", () => modalAggiungi.close());
+    document.getElementById("btn-add").addEventListener("click", openAddModal);
+
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function formatPrice(raw) {
+      const val = String(raw || "").trim();
+      if (!val) return "Solo Scambio";
+      return /^\d+([.,]\d+)?$/.test(val) ? `${val}€` : val;
+    }
+
+    function getCardUrl(cardId) {
+      const url = new URL(window.location.href);
+      url.search = "";
+      url.hash = "";
+      if (cardId) url.searchParams.set("carta", cardId);
+      return url.toString();
+    }
+
+    function buildShareMessage({ id, tipo, titolo, gioco, condizione, prezzo, venditore }) {
+      const rawPrice = String(prezzo || "").trim();
+      const displayPrice = formatPrice(rawPrice);
+      const condPart = condizione ? ` [${condizione}]` : "";
+      const pricePart = rawPrice ? ` — ${displayPrice}` : "";
+      const cardUrl = getCardUrl(id);
+      return `🆕 Nuova carta da ${venditore}!\nHo in ${(tipo || "vendita").toLowerCase()}: "${titolo}" (${gioco})${condPart}${pricePart}\n👉 Vedi annuncio e foto: ${cardUrl}`;
+    }
+
+    function showToast(text) {
+      const t = document.createElement("div");
+      t.className = "toast-msg";
+      t.textContent = text;
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 3500);
+    }
+
+    function shareToGroup(message) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(message).catch(() => {});
+      }
+      showToast("Messaggio copiato! Incollalo nel gruppo 📋");
+      window.open(GROUP_LINK, "_blank", "noopener");
+    }
+
+    function closeCardDetail() {
+      document.getElementById("modal_dettaglio").close();
+      const url = new URL(window.location.href);
+      if (url.searchParams.has("carta")) {
+        url.searchParams.delete("carta");
+        window.history.replaceState({}, "", url.toString());
+      }
+    }
+
+    document.getElementById("btn-close-dettaglio").addEventListener("click", closeCardDetail);
+
+    function openCardDetail(card, updateUrl = true) {
+      if (!card) return;
+      if (updateUrl) {
+        window.history.replaceState({}, "", getCardUrl(card.id));
+      }
+
+      const isOwner = !!currentUser && card.userId === currentUser.uid;
+      const cleanPhone = (card.whatsapp || "").replace(/\D/g, "");
+      const displayPrice = formatPrice(card.prezzo);
+      const imgSrc = card.foto || "";
+      const msg = `Ciao ${card.venditore}! Ho visto su Mala Zone la tua carta: "${card.titolo}" (${card.gioco}${card.condizione ? " - " + card.condizione : ""}). È ancora disponibile?`;
+      const privateLink = cleanPhone ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}` : "";
+      const shareMsg = buildShareMessage(card);
+
+      document.getElementById("dettaglio-body").innerHTML = `
+        <div class="detail-photo">
+          ${imgSrc ? `<img src="${esc(imgSrc)}" alt="${esc(card.titolo)}">` : `<span style="padding:48px;font-weight:700;color:var(--dim)">Nessuna foto</span>`}
+        </div>
+        <div style="padding:24px">
+          <p>
+            <span class="badge ${card.gioco === "Pokémon" ? "badge-yellow" : card.gioco === "Magic: The Gathering" ? "badge-magic" : card.gioco === "Yu-Gi-Oh!" ? "badge-red" : "badge-white"}">${esc(card.gioco)}</span>
+            <span class="badge badge-white">${esc(card.tipo)}</span>
+            ${card.condizione ? `<span class="badge badge-cream">${esc(card.condizione)}</span>` : ""}
+          </p>
+          <h2 class="mz-comic" style="font-size:2rem">${esc(card.titolo)}</h2>
+          <p class="price" style="font-size:1.6rem">${esc(displayPrice)}</p>
+          ${card.note ? `<div class="site-card-sm" style="white-space:pre-line;word-break:break-word"><strong>Note del venditore</strong><br>${esc(card.note)}</div>` : ""}
+          <p class="note" style="margin-top:12px">Proposta da: <strong>${esc(card.venditore)}</strong></p>
+          <div style="display:grid;gap:10px;margin-top:16px">
+            ${isOwner ? `
+              <button id="detail-share-btn" class="btn btn-wa" type="button">Condividi link carta nel gruppo</button>
+            ` : (privateLink ? `
+              <a href="${privateLink}" target="_blank" rel="noopener" class="btn btn-wa">Contatta ${esc(card.venditore)} su WhatsApp</a>
+            ` : `<p class="note" style="text-align:center">Contatto non disponibile</p>`)}
+            <button id="detail-copy-link-btn" class="btn btn-white" type="button">Copia link diretto annuncio 🔗</button>
+          </div>
+        </div>
+      `;
+
+      const detailShareBtn = document.getElementById("detail-share-btn");
+      if (detailShareBtn) {
+        detailShareBtn.addEventListener("click", () => shareToGroup(shareMsg));
+      }
+
+      document.getElementById("detail-copy-link-btn").addEventListener("click", () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(getCardUrl(card.id)).catch(() => {});
+        }
+        showToast("Link dell'annuncio copiato! 🔗");
+      });
+
+      document.getElementById("modal_dettaglio").showModal();
+    }
+
+    document.getElementById("btn-confirm-share").addEventListener("click", () => {
+      document.getElementById("modal_condividi").close();
+      if (pendingShareMessage) {
+        shareToGroup(pendingShareMessage);
+      }
+    });
+
+    async function login() {
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        if (err.code === "auth/popup-blocked") {
+          alert("Il browser ha bloccato la finestra di login Google: consenti i popup per questo sito e riprova!");
+        } else if (err.code !== "auth/popup-closed-by-user" && err.code !== "auth/cancelled-popup-request") {
+          alert("Errore durante l'accesso: " + err.message);
+        }
+      }
+    }
+
+    document.getElementById("btn-login").addEventListener("click", login);
+    document.getElementById("btn-logout").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (user) {
+        authLoggedOut.hidden = true;
+        authLoggedIn.hidden = false;
+        filterMineWrapper.hidden = false;
+        document.getElementById("user-avatar").src = user.photoURL || "media/favicon.png";
+        document.getElementById("user-name-label").textContent = user.displayName || user.email;
+        if (!document.getElementById("input-venditore").value && user.displayName) {
+          document.getElementById("input-venditore").value = user.displayName.split(" ")[0];
+        }
+      } else {
+        authLoggedOut.hidden = false;
+        authLoggedIn.hidden = true;
+        filterMineWrapper.hidden = true;
+        document.getElementById("filter-mine").checked = false;
+        if (modalAggiungi.open) modalAggiungi.close();
+      }
+      renderCards();
+    });
+
+    function compressImage(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve("");
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const MAX_WIDTH = 650;
+            const scale = Math.min(1, MAX_WIDTH / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.75));
+          };
+          img.onerror = () => resolve("");
+          img.src = e.target.result;
+        };
+        reader.onerror = () => resolve("");
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function loadCards(openTargetId = null) {
+      loadingSpinner.hidden = false;
+      try {
+        const q = query(collection(db, "carte"), orderBy("createdAt", "desc"));
+        const snapshot = await getDocs(q);
+        allCards = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      } catch (err) {
+        console.error("Errore caricamento carte:", err);
+        emptyState.hidden = false;
+        emptyState.querySelector("p").innerHTML = "<strong>Non riesco a caricare la bacheca.</strong><br>Controlla la connessione e le regole Firestore, poi ricarica la pagina.";
+      } finally {
+        loadingSpinner.hidden = true;
+        renderCards();
+
+        if (openTargetId) {
+          const targetCard = allCards.find(c => c.id === openTargetId);
+          if (targetCard) {
+            openCardDetail(targetCard, false);
+          } else {
+            showToast("Questa carta non è più disponibile in bacheca.");
+          }
+        }
+      }
+    }
+
+    function renderCards() {
+      const searchText = document.getElementById("filter-search").value.toLowerCase().trim();
+      const selectedGame = document.getElementById("filter-game").value;
+      const selectedCondizione = document.getElementById("filter-condizione").value;
+      const selectedType = document.getElementById("filter-type").value;
+      const onlyMine = document.getElementById("filter-mine").checked;
+
+      const filtered = allCards.filter(card => {
+        const matchText = !searchText ||
+          (card.titolo || "").toLowerCase().includes(searchText) ||
+          (card.venditore || "").toLowerCase().includes(searchText) ||
+          (card.condizione || "").toLowerCase().includes(searchText) ||
+          (card.note || "").toLowerCase().includes(searchText);
+        const matchGame = selectedGame === "TUTTI" || card.gioco === selectedGame;
+        const matchCondizione = selectedCondizione === "TUTTI" || (card.condizione || "") === selectedCondizione;
+        const matchType = selectedType === "TUTTI" || card.tipo === selectedType;
+        const matchMine = !onlyMine || (currentUser && card.userId === currentUser.uid);
+        return matchText && matchGame && matchCondizione && matchType && matchMine;
+      });
+
+      cardsGrid.innerHTML = "";
+      emptyState.hidden = filtered.length !== 0;
+
+      filtered.forEach(card => {
+        const isOwner = !!currentUser && card.userId === currentUser.uid;
+        const cleanPhone = (card.whatsapp || "").replace(/\D/g, "");
+        const displayPrice = formatPrice(card.prezzo);
+        const msg = `Ciao ${card.venditore}! Ho visto su Mala Zone che hai disponibile: "${card.titolo}" (${card.gioco}${card.condizione ? " - " + card.condizione : ""}). È ancora disponibile?`;
+        const privateLink = cleanPhone ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}` : "";
+        const shareMsg = buildShareMessage(card);
+        const badgeClass = card.gioco === "Pokémon" ? "badge-yellow" : card.gioco === "Magic: The Gathering" ? "badge-magic" : card.gioco === "Yu-Gi-Oh!" ? "badge-red" : "badge-white";
+
+        const cardEl = document.createElement("article");
+        cardEl.className = "site-card listing";
+        cardEl.innerHTML = `
+          <div class="listing-img" data-open-id="${esc(card.id)}" style="cursor:pointer">
+            ${card.foto ? `<img src="${esc(card.foto)}" alt="${esc(card.titolo)}" loading="lazy">` : `<span>Nessuna foto</span>`}
+            <span class="listing-type badge badge-white">${esc(card.tipo)}</span>
+          </div>
+          <div class="listing-body">
+            <div>
+              <span class="badge ${badgeClass}">${esc(card.gioco)}</span>
+              <h3 data-open-id="${esc(card.id)}" style="cursor:pointer">${esc(card.titolo)}</h3>
+              <p class="price">${esc(displayPrice)}</p>
+              ${card.condizione ? `<p><span class="badge badge-cream">${esc(card.condizione)}</span></p>` : ""}
+              ${card.note ? `<p class="note line-clamp-2">${esc(card.note)}</p>` : ""}
+              <p class="note">Proposta da: <strong>${esc(card.venditore)}</strong></p>
+            </div>
+            <div style="margin-top:14px;display:grid;gap:8px">
+              ${isOwner ? `
+                <button data-msg="${encodeURIComponent(shareMsg)}" class="btn btn-wa btn-share" type="button">Condividi nel gruppo</button>
+                <button data-id="${esc(card.id)}" class="btn btn-red btn-delete" type="button">Segna come venduta / Rimuovi</button>
+              ` : (privateLink ? `
+                <a href="${privateLink}" target="_blank" rel="noopener" class="btn btn-wa">Contatta ${esc(card.venditore)} su WhatsApp</a>
+              ` : `<p class="note" style="text-align:center">Contatto non disponibile</p>`)}
+            </div>
+          </div>
+        `;
+        cardsGrid.appendChild(cardEl);
+      });
+
+      document.querySelectorAll("[data-open-id]").forEach(el => {
+        el.addEventListener("click", () => {
+          const card = allCards.find(c => c.id === el.getAttribute("data-open-id"));
+          if (card) openCardDetail(card, true);
+        });
+      });
+
+      document.querySelectorAll(".btn-share").forEach(btn => {
+        btn.addEventListener("click", () => {
+          shareToGroup(decodeURIComponent(btn.dataset.msg));
+        });
+      });
+
+      document.querySelectorAll(".btn-delete").forEach(btn => {
+        btn.addEventListener("click", async (e) => {
+          const id = e.currentTarget.getAttribute("data-id");
+          if (confirm("Vuoi rimuovere questa carta dalla bacheca?")) {
+            try {
+              await deleteDoc(doc(db, "carte", id));
+              await loadCards();
+            } catch (err) {
+              alert("Errore durante la rimozione: " + err.message);
+            }
+          }
+        });
+      });
+    }
+
+    document.getElementById("form-nuova-carta").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return alert("Devi effettuare l'accesso!");
+
+      const btnSubmit = document.getElementById("btn-submit-carta");
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = "Caricamento...";
+
+      try {
+        const titolo = document.getElementById("input-titolo").value.trim();
+        const gioco = document.getElementById("input-gioco").value;
+        const condizione = document.getElementById("input-condizione").value;
+        const tipo = document.getElementById("input-tipo").value;
+        const prezzo = document.getElementById("input-prezzo").value.trim();
+        const note = document.getElementById("input-note").value.trim();
+        const venditore = document.getElementById("input-venditore").value.trim();
+        const whatsapp = document.getElementById("input-whatsapp").value.trim();
+        const fotoFile = document.getElementById("input-foto").files[0];
+
+        localStorage.setItem("mz_whatsapp", whatsapp);
+        localStorage.setItem("mz_nick", venditore);
+
+        const fotoBase64 = await compressImage(fotoFile);
+
+        const docRef = await addDoc(collection(db, "carte"), {
+          userId: currentUser.uid,
+          titolo,
+          gioco,
+          condizione,
+          tipo,
+          prezzo,
+          note,
+          venditore,
+          whatsapp,
+          foto: fotoBase64,
+          createdAt: serverTimestamp()
+        });
+
+        document.getElementById("input-titolo").value = "";
+        document.getElementById("input-condizione").value = "";
+        document.getElementById("input-prezzo").value = "";
+        document.getElementById("input-note").value = "";
+        document.getElementById("input-foto").value = "";
+        document.getElementById("carta-ok").hidden = false;
+        modalAggiungi.close();
+        await loadCards();
+
+        pendingShareMessage = buildShareMessage({
+          id: docRef.id,
+          tipo,
+          titolo,
+          gioco,
+          condizione,
+          prezzo,
+          venditore
+        });
+        document.getElementById("share-preview-text").textContent = pendingShareMessage;
+        document.getElementById("modal_condividi").showModal();
+      } catch (err) {
+        alert("Errore salvataggio: " + err.message);
+      } finally {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = "Pubblica Carta";
+      }
+    });
+
+    ["filter-search", "filter-game", "filter-condizione", "filter-type", "filter-mine"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderCards);
+      document.getElementById(id).addEventListener("change", renderCards);
+    });
+
+    const initialCardId = new URLSearchParams(window.location.search).get("carta");
+    loadCards(initialCardId);
+  </script>
+</body>
+</html>
